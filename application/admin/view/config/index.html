@@ -1,0 +1,223 @@
+<div class="panel panel-default panel-intro">
+
+    <div class="panel-heading">
+        <div class="panel-lead"><em>系统配置</em>根据实际应用场景选择性填写</div>
+        <ul class="nav nav-tabs">
+            <li class="active"><a href="#tab-base" data-toggle="tab">{:__('基本设置')}</a></li>
+            <li><a href="#tab-pay" data-toggle="tab">{:__('支付设置')}</a></li>
+            <li><a href="#tab-user-agreement" data-toggle="tab">{:__('用户协议')}</a></li>
+            <li><a href="#tab-privacy-agreement" data-toggle="tab">{:__('隐私协议')}</a></li>
+        </ul>
+    </div>
+
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="tab-base">
+                <div class="widget-body no-padding">
+
+                    <form id="base-form" class="edit-form form-horizontal" role="form" data-toggle="validator"
+                          method="POST">
+                        <table class="table table-striped">
+                            <tbody>
+
+                            <tr>
+                                <td width="20%">{:__('微信小程序-AppID')}</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-xs-12">
+                                            <input id="c-base-wxmini_appid" class="form-control" type="text"
+                                                   name="row[base][wxmini_appid]" title=""
+                                                   value="{$row.base.wxmini_appid|default=''|htmlentities}">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td width="20%">{:__('微信小程序-AppSecret')}</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-xs-12">
+                                            <input id="c-base-wxmini_secret" class="form-control" type="text"
+                                                   name="row[base][wxmini_secret]" title=""
+                                                   value="{$row.base.wxmini_secret|default=''|htmlentities}">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td width="20%">{:__('区块链-APP ID ')}</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-xs-12">
+                                            <input id="c-toolchain-app_id" class="form-control" type="text"
+                                                   name="row[toolchain][app_id]" title=""
+                                                   value="{$row.toolchain.app_id|default=''|htmlentities}">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td width="20%">{:__('区块链-APP KEY')}</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-xs-12">
+                                            <input id="c-toolchain-app_key" class="form-control" type="text"
+                                                   name="row[toolchain][app_key]" title=""
+                                                   value="{$row.toolchain.app_key|default=''|htmlentities}">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td width="20%">{:__('区块链-Owner UID')}</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-xs-12">
+                                            <input id="c-toolchain-owner_uid" class="form-control" type="text"
+                                                   name="row[toolchain][owner_uid]" title=""
+                                                   value="{$row.toolchain.owner_uid|default=''|htmlentities}">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td width="20%">{:__('腾讯地图 key')}</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-xs-12">
+                                            <input id="c-qq_map_key" class="form-control" type="text"
+                                                   name="row[qq][map_key]" title=""
+                                                   value="{$row.qq.map_key|default=''|htmlentities}">
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <div class="layer-footer">
+                                        <button type="submit" class="btn btn-primary btn-embossed disabled">
+                                            {:__('OK')}
+                                        </button>
+                                        <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            </tfoot>
+                        </table>
+                    </form>
+                </div>
+            </div>
+
+
+            <!--支付设置-->
+            <div class="tab-pane fade" id="tab-pay">
+                <div class="widget-body no-padding">
+                    <!--引入文件-->
+                    {include file="config/epay_config" /}
+
+                </div>
+            </div>
+
+
+            <!--用户协议-->
+            <div class="tab-pane fade" id="tab-user-agreement">
+                <div class="widget-body no-padding">
+                    <form id="agreement-form" class="edit-form form-horizontal" role="form" data-toggle="validator"
+                          method="POST">
+                        <table class="table table-striped">
+                            <tbody>
+
+                            <tr>
+                                <td width="10%">{:__('内容')}</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-xs-12">
+                                            <textarea id="c-agreement-user_agreement" class="form-control editor"
+                                                      name="row[agreement][user_agreement]" rows="5">
+                                                {$row.agreement.user_agreement|default=''|htmlentities}
+                                            </textarea>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <div class="layer-footer">
+                                        <button type="submit" class="btn btn-primary btn-embossed disabled">
+                                            {:__('OK')}
+                                        </button>
+                                        <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            </tfoot>
+                        </table>
+                    </form>
+                </div>
+            </div>
+
+            <!--隐私协议-->
+            <div class="tab-pane fade" id="tab-privacy-agreement">
+                <div class="widget-body no-padding">
+                    <form id="privacy-agreement-form" class="edit-form form-horizontal" role="form" data-toggle="validator"
+                          method="POST">
+                        <table class="table table-striped">
+                            <tbody>
+
+                            <tr>
+                                <td width="10%">{:__('内容')}</td>
+                                <td>
+                                    <div class="row">
+                                        <div class="col-sm-8 col-xs-12">
+                                            <textarea id="c-agreement-privacy_agreement" class="form-control editor"
+                                                      name="row[agreement][privacy_agreement]" rows="5">
+                                                {$row.agreement.privacy_agreement|default=''|htmlentities}
+                                            </textarea>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <div class="layer-footer">
+                                        <button type="submit" class="btn btn-primary btn-embossed disabled">
+                                            {:__('OK')}
+                                        </button>
+                                        <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            </tfoot>
+                        </table>
+                    </form>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>

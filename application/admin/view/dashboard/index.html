@@ -1,0 +1,169 @@
+<title>可视化数据分析</title>
+<!-- 引入样式 -->
+<link rel="stylesheet" href="__CDN__/assets/dashboard/css/app.css" />
+<link rel="stylesheet" href="__CDN__/assets/dashboard/css/element-ui.css">
+<link rel="stylesheet" href="__CDN__/assets/dashboard/css/index.css">
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/jquery.min.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/echarts.min.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/echarts-liquidfill.min.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/china.js"></script>
+<!-- 先引入 Vue -->
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/vue.js"></script>
+<!-- 引入组件库 -->
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/element-ui.js"></script>
+
+<body class="biao2">
+<div id="app">
+    <div class="header">
+        <h1 class="header-title" style="color: #FFFFFF;">可视化数据分析</h1>
+        <div class="headerBox">
+            <div class="headerBoxL">
+                <el-select size="small" style="width: 100px" v-model="dateType" placeholder="请选择日期类型" class="date-type-select"
+                           @change="handleDateTypeChange">
+                    <el-option v-for="item in dateTypeOptions" :key="item.value" :label="item.label"
+                               :value="item.value" />
+                </el-select>
+                <el-date-picker size="small" v-model="dateValue" :type="currentPickerType"
+                                :placeholder="pickerPlaceholder" :format="pickerFormat" class="date-picker"
+                                value-format="yyyy-MM-dd"></el-date-picker>
+                <!--  -->
+                <el-select size="small" v-model="provinceValue" placeholder="请选择省份" clearable
+                           style="width: 150px">
+                    <el-option v-for="item in provinceOptions" :key="item.id" :label="item.label" :value="item.value" />
+                </el-select>
+                <!--  -->
+                <el-select size="small" v-model="level1Id" placeholder="请选择一级项目" @change="handleLevel1Change"
+                           clearable style="width: 150px">
+                    <el-option v-for="item in level1Options" :key="item.id" :label="item.name" :value="item.id" />
+                </el-select>
+                <!--  -->
+                <el-select size="small" v-model="level2Id" placeholder="请选择二级项目" @change="handleLevel2Change"
+                           :disabled="!level1Id" clearable style="width: 150px">
+                    <el-option v-for="item in level2Options" :key="item.id" :label="item.name" :value="item.id" />
+                </el-select>
+                <!--  -->
+                <el-select size="small" v-model="roleId" placeholder="请选择角色类型"  clearable
+                           style="width: 150px">
+                    <el-option v-for="item in roleOptions" :key="item.id" :label="item.name" :value="item.id" />
+                </el-select>
+            </div>
+            <div class="headerBoxR">
+                <el-button size="small" type="primary" plain @click="onSubmit">查询</el-button>
+                <el-button size="small" type="primary" plain @click="onExports">导出</el-button>
+            </div>
+        </div>
+    </div>
+    <div class="wrapper">
+        <div class="contents">
+            <!--  -->
+            <div class="col col-l">
+                <div class="xpanel-wrapper xpanel-wrapper-33">
+                    <div class="xpanel xpanel-l-t Bj">
+                        <!-- <div class="title">二级项目名称</div> -->
+                        <div class="xslb" id="xslbBoxPing1" style="width: 100%;height: 100%;"></div>
+                    </div>
+                </div>
+                <div class="xpanel-wrapper xpanel-wrapper-33">
+                    <div class="xpanel xpanel-r-m Bj">
+                        <!-- <div class="title">各地区数据上链次数统计</div> -->
+                        <div class="tu" id="xslbBoxPing2" style="width: 100%;height: 100%;"></div>
+                    </div>
+                </div>
+                <div class="xpanel-wrapper xpanel-wrapper-33">
+                    <div class="xpanel xpanel-l-b Bj">
+                        <!-- <div class="title">各地区数据上链次数统计</div> -->
+                        <div class="tu" id="tu1"
+                             style="width: 100%;height: 100%; padding: 20px; box-sizing: border-box;"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- map -->
+            <div class="col col-c">
+                <div class="xpanel-wrapper xpanel-wrapper-100">
+                    <!-- <div class="xpanel DiTu1 Bj"> -->
+                    <!-- <div class="title">毕业生去向</div> -->
+                    <div class="TuBiao" id="DiTu1" style="width: 100%;height: 100%;"></div>
+                    <!-- </div> -->
+                    <div class="mapTitle">
+                        <div class="content-box">
+                            <p>
+                                <i id="p-i-value-1">0</i>
+                                <span>回收数据累计采集次数</span>
+                            </p>
+                            <p>
+                                <i id="p-i-value-2">0</i>
+                                <span>完整回收链上链次数</span>
+                            </p>
+                            <p>
+                                <i id="p-i-value-3">0</i>
+                                <span>回收产品累计上链重量</span>
+                            </p>
+                            <p>
+                                <i id="p-i-value-4">0%</i>
+                                <span>整体回收链完整率占比</span>
+                            </p>
+                        </div>
+                        <!-- <div class="yuan" id="top2"></div> -->
+                    </div>
+                </div>
+            </div>
+            <!--  -->
+            <div class="col col-r">
+                <div class="xpanel-wrapper xpanel-wrapper-33">
+                    <div class="xpanel xpanel-r-t Bj">
+                        <!-- <div class="title">职业能力</div> -->
+                        <div class="xslb" id="top1" style="width: 100%;height: 100%;"></div>
+                    </div>
+                </div>
+                <div class="xpanel-wrapper xpanel-wrapper-33">
+                    <div class="xpanel xpanel-r-m Bj">
+                        <!-- <div class="title">量表测评</div> -->
+                        <div class="xslb" id="xslbBoxPing3" style="width: 100%;height: 100%;"></div>
+                    </div>
+                </div>
+                <div class="xpanel-wrapper xpanel-wrapper-33">
+                    <div class="xpanel xpanel-r-b Bj">
+                        <!-- <div class="title">就业率及就业范畴展示</div> -->
+                        <div class="tu" id="tuR1"
+                             style="width: 100%;height: 100%; padding: 20px; box-sizing: border-box;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="xpanel-wrapper">
+                <div class="xpanel DiTu1 Bj">
+                    <!-- <div class="title">毕业生去向</div> -->
+                    <!-- <div class="TuBiao" id="DiTu1" style="width: 100%;height: 100%;"></div> -->
+                    <div class="tu" id="tuR2"
+                         style="width: 100%;height: 100%; padding: 20px; box-sizing: border-box;"></div>
+                </div>
+            </div>
+            <div class="xpanel-wrapper">
+                <div class="xpanel DiTu1 Bj">
+                    <!-- <div class="title">毕业生去向</div> -->
+                    <div class="tu" id="tuR3"
+                         style="width: 100%;height: 100%; padding: 20px; box-sizing: border-box;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/pingL1.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/pingL2.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/pingR1.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/zhuL1.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/zhuR1.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/zhuR2.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/zhuR3.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/top1.js"></script>
+
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/maps.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/main.js"></script>
+
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/map.js"></script>
+<script type="text/javascript" src="__CDN__/assets/dashboard/js/index.js"></script>
+
+

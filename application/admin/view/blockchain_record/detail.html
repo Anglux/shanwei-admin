@@ -1,0 +1,328 @@
+
+<style>
+    /* 隐藏所有 text 类型 input 的边框，禁止编辑，显示为文本 */
+    #edit-form input[type="text"] {
+        border: none;                    /* 去掉边框 */
+        outline: none;                   /* 去掉聚焦时的轮廓 */
+        background: transparent;         /* 透明背景 */
+        color: #333;                     /* 文字颜色 */
+        pointer-events: none;            /* 禁用鼠标交互（不能点击、不能聚焦） */
+        resize: none;                    /* 防止意外调整（虽然 input 不支持 resize） */
+        cursor: default;                 /* 鼠标显示为默认箭头（不是文本输入光标） */
+        box-shadow: none;                /* 去掉阴影 */
+    }
+
+    /* 可选：让文本稍微有点内边距，看起来更自然 */
+    #edit-form input[type="text"] {
+        padding: 6px 0;
+    }
+
+    .sp_button, .sp_clear_btn {
+        display: none !important;
+    }
+</style>
+
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+
+    <div id="app">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                区块链信息
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('区块链交易号')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <input class="form-control" type="text" value="{$toolChain.tx_id|htmlentities}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('区块链状态')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    {if $toolChain.chain_status=='SUCCESS'}
+                    <input class="form-control" type="text" value="成功">
+                    {else}
+                    <input class="form-control" type="text" value="处理中">
+                    {/if}
+                    </input>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('上链时间')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <input  class="form-control" type="text" value="{$toolChain.chain_time?datetime($toolChain.chain_time):''}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('VID')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <input  class="form-control" type="text" value="{$toolChain.vid|htmlentities}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('VID访问链接')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <input  class="form-control" type="text" value="{$toolChain.url|htmlentities}">
+                </div>
+            </div>
+
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                项目信息
+            </div>
+
+            <div class="panel-body">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('Project')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input class="form-control" type="text" value="{$project.name|htmlentities}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('一级项目类型')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <p class="form-control-static">
+                            {$project.category_name} &nbsp;&nbsp;&nbsp;&nbsp; (Category ID: {$project.category_id})
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('二级项目类型')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <p class="form-control-static">
+                            {if $project.sub_category_name}{$project.sub_category_name} &nbsp;&nbsp;&nbsp;&nbsp; (Category ID: {$project.sub_category_id}){else}—{/if}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('产品名称')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input class="form-control" type="text" value="{$project.product_name|htmlentities}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('项目背景')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="form-control-static">{$project.intro}</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('启动时间')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input  class="form-control" type="text" value="{$project.start_time?datetime($project.start_time):''}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('项目地址')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input class="form-control" type="text" value="{$project.address|htmlentities}">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('项目图片')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <img src="{$project.image|htmlentities}" alt="">
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('视频')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <input class="form-control" type="text" value="{$project.file|htmlentities}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">{:__('关键事件')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <div class="form-control-static">{$project.events}</div>
+                    </div>
+                </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                任务信息
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Dispatcher Name')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">{$row.dispatcher_name|htmlentities}</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Dispatcher Role')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">{$row.dispatcher_role|htmlentities}</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Collector Name')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">{$row.collector_name|htmlentities}</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Collector Role')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">{$row.collector_role|htmlentities}</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Collector Mobile')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {if $row.collector_mobile}{$row.collector_mobile}{else}—{/if}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Status')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {switch name="row.status"}
+                        {case value="0"}<span class="label label-default">{:__('Not Started')}</span>{/case}
+                        {case value="1"}<span class="label label-warning">{:__('Pending Collection')}</span>{/case}
+                        {case value="2"}<span class="label label-success">{:__('Collected')}</span>{/case}
+                        {default /}<span class="label label-info">{$row.status}</span>
+                        {/switch}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Type')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {switch name="row.type"}
+                        {case value="1"}<span class="label label-primary">{:__('Source')}</span>{/case}
+                        {case value="2"}<span class="label label-info">{:__('Transit')}</span>{/case}
+                        {case value="3"}<span class="label label-danger">{:__('Recycler')}</span>{/case}
+                        {default /}<span class="label label-default">{$row.type}</span>
+                        {/switch}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Previous Task ID')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {if $row.previous_task_id}{$row.previous_task_id}{else}—{/if}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Root Task ID')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">{$row.root_task_id}</p>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Dispatch Time')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {if $row.dispatch_time}{:date('Y-m-d H:i:s', $row.dispatch_time)}{else}—{/if}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Collection Address')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {if $row.collection_address}{$row.collection_address|htmlentities}{else}—{/if}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('省份')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {if $row.province && $row.city}
+                        省份: {$row.province}, 城市: {$row.city}
+                        <br>
+                        {else}
+                        —
+                        {/if}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Location')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {if $row.longitude && $row.latitude}
+                        经度: {$row.longitude}, 纬度: {$row.latitude}
+                        <br>
+<!--                        <a href="https://www.openstreetmap.org/?mlat={$row.latitude}&mlon={$row.longitude}" target="_blank" class="btn btn-xs btn-default">查看地图</a>-->
+                        {else}
+                        —
+                        {/if}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Weight')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {if $row.weight}{$row.weight} kg{else}—{/if}
+                    </p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Update Count')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">{$row.update_count}</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-xs-12 col-sm-2">{:__('Is Chained')}:</label>
+                <div class="col-xs-12 col-sm-8">
+                    <p class="form-control-static">
+                        {if $row.is_chain}
+                        <span class="label label-success">{:__('Yes')}</span>
+                        {else}
+                        <span class="label label-default">{:__('No')}</span>
+                        {/if}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="button" class="btn btn-default btn-embossed layer-close">{:__('关闭')}</button>
+        </div>
+    </div>
+</form>

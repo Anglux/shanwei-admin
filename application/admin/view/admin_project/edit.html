@@ -1,0 +1,25 @@
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Admin_project')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div style="padding-top:7px; display: flex;">
+                <div style="width:50%">未选项目</div>
+                <div style="width:50%">已选项目</div>
+            </div>
+            <select class="form-control doublebox"
+                    data-source ='project/index'
+                    data-field="name"
+                    data-primary-key="id"
+                    data-value="{$projectIds}"
+                    name="row[project_ids]" multiple></select>
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-primary btn-embossed disabled">{:__('OK')}</button>
+        </div>
+    </div>
+</form>

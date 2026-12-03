@@ -1,0 +1,50 @@
+
+<style>
+
+    /* 使用:has()选择器为包含data-pid="0"按钮的行设置背景色 */
+    tr:has(.btn-node-sub[data-pid="0"]) {
+        background-color: #ffffff !important;
+    }
+
+    /* 使用:has()选择器为包含data-pid不等于"0"按钮的行设置背景色 */
+    tr:has(.btn-node-sub[data-pid]:not([data-pid="0"])) {
+        background-color: #f0f9eb !important;
+    }
+
+    /* 为不支持:has()选择器的浏览器提供备选方案 */
+    .bg-light-blue {
+        background-color: #ffffff !important;
+    }
+
+    .bg-light-green {
+        background-color: #f0f9eb !important;
+    }
+</style>
+
+<div class="panel panel-default panel-intro">
+
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="one">
+                <div class="widget-body no-padding">
+                    <div id="toolbar" class="toolbar">
+                        {:build_toolbar('refresh,add,del')}
+                        <div class="dropdown btn-group {:$auth->check('category/multi')?'':'hide'}">
+                            <a class="btn btn-primary btn-more dropdown-toggle btn-disabled disabled" data-toggle="dropdown"><i class="fa fa-cog"></i> {:__('More')}</a>
+                            <ul class="dropdown-menu text-left" role="menu">
+                                <li><a class="btn btn-link btn-multi btn-disabled disabled" href="javascript:;" data-params="status=normal"><i class="fa fa-eye"></i> {:__('Set to normal')}</a></li>
+                                <li><a class="btn btn-link btn-multi btn-disabled disabled" href="javascript:;" data-params="status=hidden"><i class="fa fa-eye-slash"></i> {:__('Set to hidden')}</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <table id="table" class="table table-striped table-bordered table-hover table-nowrap"
+                           data-operate-edit="{:$auth->check('category/edit')}"
+                           data-operate-del="{:$auth->check('category/del')}"
+                           width="100%">
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
